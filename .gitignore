@@ -36,3 +36,8 @@ build/
 
 test/.env.local
 core-commerce-prod.json
+
+.m2/
+target/
+.idea/
+*.iml
