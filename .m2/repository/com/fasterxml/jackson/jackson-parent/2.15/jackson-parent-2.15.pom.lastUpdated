@@ -1,5 +1,0 @@
-#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
-#Fri Nov 06 09:34:04 GMT-03:00 2026
-@default-google-maven-central-copy-https\://maven-central.storage-download.googleapis.com/maven2/.lastUpdated=1793968444189
-https\://maven-central.storage-download.googleapis.com/maven2/.error=Could not transfer artifact com.fasterxml.jackson\:jackson-parent\:pom\:2.15 from/to google-maven-central-copy (https\://maven-central.storage-download.googleapis.com/maven2)\: (certificate_unknown) PKIX path building failed\: sun.security.provider.certpath.SunCertPathBuilderException\: unable to find valid certification path to requested target
-https\://repo1.maven.org/maven2/.lastUpdated=1793968444219
