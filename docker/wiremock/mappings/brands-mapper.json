@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPattern": "/business-mapper/mapping/v1/brands/getSellerBrandId/.*"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "sellerBrandId": "MARCA_FALABELLA"
+      }
+    ]
+  }
+}

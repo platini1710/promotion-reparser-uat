@@ -1,0 +1,46 @@
+image:
+  repository: registry.falabella.tech/tech-corp/store-operation/store_checkout/digital-checkout/jarvis-pangui-transformer
+
+replicaCount: 1
+minAvailable: 1
+
+autoscaling:
+  enabled: true
+  minReplicas: 10
+  maxReplicas: 35
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+gcp:
+  enabled: false
+
+database:
+  enabled: false
+
+environment:
+  name: production
+
+datadog:
+  env: prod
+
+jwt:
+  enabled: true
+
+resources:
+  requests:
+    cpu: 366m
+    memory: 834Mi
+
+envVars:
+  GOOGLE_SECRET_CATALOG_SERVICE_TOKEN_SECRET_ID: projects/1051747017509/secrets/falabella-api-credentials
+  GOOGLE_SECRET_LOGISTICS_SERVICE_TOKEN_SECRET_ID: projects/1051747017509/secrets/falabella-commerce-api-credentials
+  GOOGLE_SECRET_MAPPER_SERVICE_TOKEN_SECRET_ID: projects/1051747017509/secrets/falabella-platform-api-credentials
+  DD_LOGS_INJECTION: true
+  DD_PROFILING_ENABLED: false
+  DD_TRACE_ENABLED: true
+  DD_TAGS: "app:jarvis-pangui-transformer,country:corp,domain:store"
+
+cloudsql:
+  enabled: true
+  instance: "falabella-posdcs-uat:us-east1:promo-reparser-facl"
+  port: 5432

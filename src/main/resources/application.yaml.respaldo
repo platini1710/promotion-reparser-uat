@@ -1,0 +1,169 @@
+spring:
+  application:
+    name: jarvis-to-spf
+  profiles:
+    # valores posible prd, stg.
+    # se utiliza para saber que archivo de atributos jarvis considerar en la importación
+    active: ${PROFILE}
+  cloud:
+    gcp:
+      # ID del proyecto GCP donde está el Pub/Sub donde se publican las promociones Jarvis.
+      project-id: ${GCP_PROJECT}
+      storage:
+        enabled: true
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+    health:
+      show-details: always
+
+import:
+  # directorio donde se espera esten los atributos de jarvis.
+  # cada unidad de negocio tiene un archivo json con los atributos para esa unidad de negocio.
+  # debe existir un archivo json para cada ambiente (prd,stg).
+  #####
+  # nombre de los archivos de atributos: faco-attributes-prd.json, faco-attributes-stg.json, facl-attributes-prd.json, facl-attributes-stg.json, fape-attributes-prd.json,
+  # fape-attributes-stg.json, socl-attributes-prd.json, socl-attributes-stg.json, sope-attributes-prd.json, sope-attributes-stg.json,
+  # tope-attributes-prd.json, tope-attributes-stg.json.
+  #####
+  # los archivos de atributos contienen el mismo formato json que retorna el servicio https://www.osmos.services/promotion/definition/v1/attributes
+  # sin el wrapper "data". Ver ejemplo en carpeta ./jarvis/
+  attributes-directory: ""
+  # unidades de negocio que se están considerando. Utilizadas para crear los datasources y manejar los atributos de jarvis.
+  business-unit-alias-list: tope,fape,tocl,facl,faco
+  # campaña en la cuál serán creadas las promociones. Si no existe se creará
+  campaign:
+    name: ${CAMPAIGN_NAME}
+  promotion:
+    # debe ser un valor que existe en tabla PRM_TIPOPROM
+    type: IMP
+    # usuario que crea la promoción. Debe existir MOD_USUARIO
+    user-code: ${USER_CODE:admin}
+    # origen de la promoción T: tienda. Valor asociado a la tabla PRM_TIPOORIG
+    origin: T
+    # estado con el que se crea la promoción V: vigente, P: en programación.
+    status: V
+    enable-system-updated-events: ${ENABLE_SYSTEM_EVENTS:false}
+    enable-duplicates-check: ${ENABLE_DUPLICATES_CHECK:true}
+  pubsub:
+    # nombre de la subscripción donde se publican las promociones jarvis.
+    promotion-subscription-name: ${PROMOTION_SUBSCRIPTION}
+    dl-subscription-name: ${DL_SUBSCRIPTION}
+    enable-dashboard: ${ENABLE_DASHBOARD:false}
+    dashboard-topic-name: ${DASHBOARD_TOPIC_NAME}
+  # url para actualizar los códigos de las promociones pangui en jarvis.
+  jarvis-url: ${JARVIS_URL}
+  # url para obtener sku
+  get-mapping-seller-skus-url: ${SKU_MAPPER_URL}
+  # url para obtener marca
+  get-mapping-seller-brand-url: ${BRAND_MAPPER_URL}
+  # url WS para generación del archivo parcial luego de creada la promoción en SPF.
+  # el WS es parte de BPA (promociones war).
+  generation-xml-file-ws-url:
+    tope: ${TOPE_SOAP_WS_URL}
+    sope: http://localhost:8080/promociones-sope/services/GeneraParcialWSImpl
+    fape: http://localhost:8080/promociones-fape/services/GeneraParcialWSImpl
+    socl: http://localhost:8080/promociones-socl/services/GeneraParcialWSImpl
+    facl: http://localhost:8080/promociones-facl/services/GeneraParcialWSImpl
+    faco: http://localhost:8080/promociones-faco/services/GeneraParcialWSImpl
+    tocl: http://localhost:8080/promociones-tocl/services/GeneraParcialWSImpl
+  # nombre de buckets para generación de archivo full y parcial de promociones.
+  generation-xml-file-bucket-name:
+    fape: falabella-posdcs-uat
+    tope: gen-promo-xml
+    sope: gen-promo-xml
+    socl: gen-promo-xml
+    facl: reparser-falabella-cl-uat
+    tocl: gen-promo-xml
+
+  secrets:
+    catalog-service-token-secret-id: falabella-api-credentials
+    mapper-service-token-secret-id: falabella-platform-api-credentials
+    commerce-service-token-secret-id: falabella-commerce-api-credentials
+    project-id: ${GCP_SECRETS_PROJECT}
+
+# datasources para cada unidad de negocio/país.
+# "spf" configura la conexión a pangui.
+# "srx" configura una segunda conexión usada para recuperar descripciones de valores (Ej. descripción de productos).
+datasource:
+  tope:
+    spf:
+      username: ${TOPE_DB_SPF_USERNAME}
+      password: ${TOPE_DB_SPF_PASSWORD}
+      # oracle.jdbc.OracleDriver
+      driver: ${TOPE_DB_SPF_DRIVER}
+      # ej. jdbc:oracle:thin:@//localhost:1521/orcl
+      url: ${TOPE_DB_SPF_URL}
+  tocl:
+    spf:
+      username: ${TOCL_DB_SPF_USERNAME}
+      password: ${TOCL_DB_SPF_PASSWORD}
+      # oracle.jdbc.OracleDriver
+      driver: ${TOCL_DB_SPF_DRIVER}
+      # ej. jdbc:oracle:thin:@//localhost:1521/orcl
+      url: ${TOCL_DB_SPF_URL}
+    srx:
+      username: ${TOPE_DB_SPF_USERNAME}
+      password: ${TOPE_DB_SPF_PASSWORD}
+      driver: ${TOPE_DB_SPF_DRIVER}
+      url: ${TOPE_DB_SPF_URL}
+  sope:
+    spf:
+      username: ${SOPE_DB_SPF_USERNAME}
+      password: ${SOPE_DB_SPF_PASSWORD}
+      driver: ${SOPE_DB_SPF_DRIVER}
+      url: ${SOPE_DB_SPF_URL}
+    srx:
+      username: ${SOPE_DB_SRX_USERNAME}
+      password: ${SOPE_DB_SRX_PASSWORD}
+      driver: ${SOPE_DB_SRX_DRIVER}
+      url: ${SOPE_DB_SRX_URL}
+  fape:
+    spf:
+      username: ${FAPE_DB_SPF_USERNAME}
+      password: ${FAPE_DB_SPF_PASSWORD}
+      driver: ${FAPE_DB_SPF_DRIVER}
+      url: ${FAPE_DB_SPF_URL}
+    srx:
+      username: ${FAPE_DB_SPF_USERNAME}
+      password: ${FAPE_DB_SPF_PASSWORD}
+      driver: ${FAPE_DB_SPF_DRIVER}
+      url: ${FAPE_DB_SPF_URL}
+  socl:
+    spf:
+      username: ${SOCL_DB_SPF_USERNAME}
+      password: ${SOCL_DB_SPF_PASSWORD}
+      driver: ${SOCL_DB_SPF_DRIVER}
+      url: ${SOCL_DB_SPF_URL}
+    srx:
+      username: ${SOCL_DB_SRX_USERNAME}
+      password: ${SOCL_DB_SRX_PASSWORD}
+      driver: ${SOCL_DB_SRX_DRIVER}
+      url: ${SOCL_DB_SRX_URL}
+  facl:
+    spf:
+      username: ${FACL_DB_SPF_USERNAME}
+      password: ${FACL_DB_SPF_PASSWORD}
+      driver: ${FACL_DB_SPF_DRIVER}
+      url: ${FACL_DB_SPF_URL}
+    srx:
+      username: ${FACL_DB_SRX_USERNAME}
+      password: ${FACL_DB_SRX_PASSWORD}
+      driver: ${FACL_DB_SRX_DRIVER}
+      url: ${FACL_DB_SRX_URL}
+  faco:
+    spf:
+      username: ${FACO_DB_SPF_USERNAME}
+      password: ${FACO_DB_SPF_PASSWORD}
+      driver: ${FACO_DB_SPF_DRIVER}
+      url: ${FACO_DB_SPF_URL}
+    srx:
+      username: ${FACO_DB_SRX_USERNAME}
+      password: ${FACO_DB_SRX_PASSWORD}
+      driver: ${FACO_DB_SRX_DRIVER}
+      url: ${FACO_DB_SRX_URL}
+

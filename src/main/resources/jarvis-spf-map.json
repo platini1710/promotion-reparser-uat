@@ -1,0 +1,106 @@
+[
+  {
+    "jarvisAttributeFullName": "user.segment.value",
+    "spfConditionCode": "SiClienteCumpleQue",
+    "spfAttributeCode": "cliente"
+  },
+  {
+    "jarvisAttributeFullName": "payment.option.value",
+    "spfConditionCode": "SiPagoCumpleQue"
+
+  },
+  {
+    "jarvisAttributeFullName": "payment.amount.value",
+    "spfConditionCode": "SiPagoCumpleQue",
+    "spfAttributeCode": "monto"
+  },
+  {
+    "jarvisAttributeFullName": "payment.issuer.value",
+    "spfConditionCode": "SiPagoCumpleQue"
+
+  },
+  {
+    "jarvisAttributeFullName": "catalog.variant.id",
+    "spfConditionCode": "SiExisteItem",
+    "spfAttributeCode": "sku"
+  },
+  {
+    "jarvisAttributeFullName": "catalog.product.id",
+    "spfConditionCode": "ParaTodoItem",
+    "spfAttributeCode": "estilo"
+  },
+  {
+    "jarvisAttributeFullName": "catalog.category.id",
+    "spfConditionCode": "ParaTodoItem"
+  },
+  {
+    "jarvisAttributeFullName": "catalog.style.id",
+    "spfConditionCode": "ParaTodoItem",
+    "spfAttributeCode": "estilo"
+  },
+  {
+    "jarvisAttributeFullName": "catalog.brand.id",
+    "spfConditionCode": "ParaTodoItem",
+    "spfAttributeCode": "marca"
+  },
+  {
+    "jarvisAttributeFullName": "catalog.variant.productType",
+    "spfConditionCode": "ParaTodoItem",
+    "spfAttributeCode": "tprod"
+  },
+  {
+    "jarvisAttributeFullName": "catalog.season.name",
+    "spfConditionCode": "ParaTodoItem",
+    "spfAttributeCode": "temporada"
+  },
+  {
+    "jarvisAttributeFullName": "promotion.item.qtyToDiscount",
+    "spfAttributeCode": "cant"
+  },
+  {
+    "jarvisAttributeFullName": "promotion.item.qtyToBuy",
+    "spfAttributeCode": "cant"
+  },
+  {
+    "jarvisAttributeFullName": "promotion.offer.discountType",
+    "valueMapping": [
+      {
+        "value": "Amount off",
+        "spfAttributeCode": "mdesc"
+      },
+      {
+        "value": "Percentage off",
+        "spfAttributeCode": "pdesc"
+      },
+      {
+        "value": "Fixed price",
+        "spfAttributeCode": "pfijo"
+      }
+    ]
+  },
+  {
+    "jarvisAttributeFullName": "promotion.offer.offerType",
+    "spfAttributeCode": ""
+  },
+  {
+    "jarvisAttributeFullName": "promotion.offer.maxDiscount",
+    "spfAttributeCode": "acc_desc_max_regla"
+  },
+  {
+    "jarvisAttributeFullName": "promotion.item.spend",
+    "spfConditionCode": "MontoMinimo",
+    "spfAttributeCode": "monto"
+  },
+  {
+    "jarvisAttributeFullName": "pricing.item.priceType",
+    "spfAttributeCode": "precio_afecto"
+  },
+  {
+    "jarvisAttributeFullName": "general.store.id",
+    "spfAttributeCode": "tienda"
+  },
+  {
+    "jarvisAttributeFullName": "general.channel.name",
+    "spfAttributeCode": "canal"
+  }
+]

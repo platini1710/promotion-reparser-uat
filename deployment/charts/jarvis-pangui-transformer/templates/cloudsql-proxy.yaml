@@ -1,0 +1,60 @@
+{{- $cloudsql := .Values.cloudsql -}}
+  {{- if and (kindIs "map" $cloudsql) $cloudsql.enabled }}
+  {{- range $cloudsql.instances }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sql-deployment-{{ .alias }}
+  labels:
+    app: sql-deployment-{{ .alias }}
+spec:
+  replicas: {{ default 2 .replicas }}
+  selector:
+    matchLabels:
+      app: sql-deployment-{{ .alias }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: sql-deployment-{{ .alias }}
+    spec:
+      serviceAccountName: workload-identity-reverse-parser
+      containers:
+        - name: cloud-sql-proxy
+          image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.3.0
+          args:
+            - "--structured-logs"
+            - "--private-ip"
+            - "--port=5432"
+            - "--address=0.0.0.0"
+            - {{ required "cloudsql.instances[].name es requerido (project:region:instance)" .name | quote }}
+          securityContext:
+            runAsNonRoot: true
+          resources:
+            requests:
+              cpu: 200m
+              memory: 100Mi
+            limits:
+              cpu: 500m
+              memory: 300Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sql-deployment-service-{{ .alias }}
+  labels:
+    app: sql-deployment-service-{{ .alias }}
+spec:
+  ports:
+    - port: 5432
+      targetPort: 5432
+  selector:
+    app: sql-deployment-{{ .alias }}
+  type: ClusterIP
+  {{- end }}
+  {{- end }}

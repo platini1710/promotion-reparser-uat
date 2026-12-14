@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPattern": "/v1/segments/([^/]+)/customers(\\?.*)?"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "segmentId": "{{request.pathSegments.[2]}}",
+      "ruts": [
+        "12345678-9",
+        "98765432-1",
+        "11223344-5",
+        "15543302-K"
+      ],
+      "totalRecords": 4
+    },
+    "transformers": ["response-template"]
+  }
+}

@@ -1,0 +1,135 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ template "name" . }}
+  labels:
+    app: {{ template "name" . }}
+    chart: {{ template "chart" . }}
+    release: {{ .Release.Name }}
+    # tags.datadoghq.com/env: {{ .Values.datadog.env }}
+    # tags.datadoghq.com/service: {{ template "name" . }}
+    # tags.datadoghq.com/version: "{{ .Chart.AppVersion }}"
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      release: {{ template "name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Chart.Name }}-{{ .Values.image.tag }}
+        release: {{ template "name" . }}
+        # tags.datadoghq.com/env: {{ .Values.datadog.env }}
+        # tags.datadoghq.com/service: {{ template "name" . }}
+        # tags.datadoghq.com/version: "{{ .Chart.AppVersion }}"
+      annotations:
+        cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
+        sidecar.istio.io/proxyCPU: 20m
+        sidecar.istio.io/proxyMemory: 50M
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/scheme: "http"
+        prometheus.io/path: "/actuator/prometheus"
+        # ad.datadoghq.com/tags: '{"app":"jarvis-pangui-transformer","role": "backend","sre_team":"store-operation","team":"store-operation","retention":"3D","country":"corp","bs-dom":"stro","bs-cap":"pose","ind":"rtl","cc-name":"ecommerce","cc-id":"98006262"}'
+        # ad.datadoghq.com/jarvis-pangui-transformer.logs: '[{"source":"java"}]'
+    spec:
+  {{- if .Values.image.pullSecret.enabled }}
+imagePullSecrets:
+  - name: {{ template "name" . }}-registry-auth
+  {{- end }}
+serviceAccountName: workload-identity-reverse-parser
+containers:
+  - name: {{ .Chart.Name }}
+    image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+    imagePullPolicy: {{ .Values.image.pullPolicy }}
+    volumeMounts:
+      - name: heap-dumps
+        mountPath: "/dumps"
+    env:
+      # - name: DD_AGENT_HOST
+      #   valueFrom:
+      #     fieldRef:
+      #       fieldPath: status.hostIP
+      # - name: DD_ENV
+      #   valueFrom:
+      #     fieldRef:
+      #       fieldPath: metadata.labels['tags.datadoghq.com/env']
+      # - name: DD_SERVICE
+      #   valueFrom:
+      #     fieldRef:
+      #       fieldPath: metadata.labels['tags.datadoghq.com/service']
+      # - name: DD_VERSION
+      #   valueFrom:
+      #     fieldRef:
+      #       fieldPath: metadata.labels['tags.datadoghq.com/version']
+      {{- range $key, $value := .Values.envVars }}
+      - name: {{ $key }}
+        value: {{ $value | quote }}
+      {{- end }}
+    ports:
+      - name: http
+        containerPort: {{ .Values.service.port }}
+        protocol: TCP
+    {{- if .Values.pod.livenessProbe.enabled }}
+    livenessProbe:
+      httpGet:
+        path: /actuator/health
+        port: http
+      initialDelaySeconds: {{ .Values.pod.livenessProbe.initialDelaySeconds }}
+      periodSeconds: {{ .Values.pod.livenessProbe.periodSeconds }}
+      timeoutSeconds: {{ .Values.pod.livenessProbe.timeoutSeconds }}
+      successThreshold: {{ .Values.pod.livenessProbe.successThreshold }}
+      failureThreshold: {{ .Values.pod.livenessProbe.failureThreshold }}
+    {{- end }}
+    {{- if .Values.pod.readinessProbe.enabled }}
+    readinessProbe:
+      httpGet:
+        path: /actuator/health
+        port: http
+      initialDelaySeconds: {{ .Values.pod.readinessProbe.initialDelaySeconds }}
+      periodSeconds: {{ .Values.pod.readinessProbe.periodSeconds }}
+      timeoutSeconds: {{ .Values.pod.readinessProbe.timeoutSeconds }}
+      successThreshold: {{ .Values.pod.readinessProbe.successThreshold }}
+      failureThreshold: {{ .Values.pod.readinessProbe.failureThreshold }}
+    {{- end }}
+    resources:
+      {{- toYaml .Values.resources | nindent 12 }}
+  {{- $cloudsql := .Values.cloudsql -}}
+  {{- $cloudsqlEnabled := and (kindIs "map" $cloudsql) (default false $cloudsql.enabled) -}}
+  {{- if $cloudsqlEnabled }}
+- name: cloud-sql-proxy
+  image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.1.0
+  args:
+    - --structured-logs
+    - --port={{ default 5432 $cloudsql.port }}
+    - {{ required "cloudsql.instance es requerido (formato project:region:instance)" $cloudsql.instance | quote }}
+  ports:
+    - name: postgres
+      containerPort: {{ default 5432 $cloudsql.port }}
+      protocol: TCP
+  {{- end }}
+
+volumes:
+  - name: heap-dumps
+  {{- with .Values.nodeSelector }}
+nodeSelector:
+  {{- toYaml . | nindent 8 }}
+  {{- end }}
+  {{- if .Values.podAntiAffinity }}
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+              - key: release
+                operator: In
+                values:
+                  - {{ template "name" . }}
+          topologyKey: kubernetes.io/hostname
+  {{- end }}
+  {{- with .Values.tolerations }}
+tolerations:
+  {{- toYaml . | nindent 8 }}
+  {{- end }}

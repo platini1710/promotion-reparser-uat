@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${PROJECT_NAME}
+spec:
+  template:
+    spec:
+      serviceAccountName: workload-identity-reverse-parser
+      containers:
+        - name: cloudsql-proxy
+          resources:
+            requests:
+              cpu: 50m
+              memory: 205Mi
+            limits:
+              memory: 256Mi
+              cpu: 400m
+          image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.14.0
+          args:
+            - "--private-ip"
+            - "--port=5432"
+            - "falabella-pos-prod:us-east1:promo-reparser-facl"

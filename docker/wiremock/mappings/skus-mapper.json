@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPattern": "/marketplace-jarvis-service/mapping/v1/skus/getSellerSkus.*"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "skus": [
+        {
+          "sellerSkuId": "100200300"
+        }
+      ]
+    }
+  }
+}

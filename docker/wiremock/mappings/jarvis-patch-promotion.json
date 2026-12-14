@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "PATCH",
+    "urlPattern": "/promotions/.*"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "status": "SUCCESS",
+      "message": "Pangui codes updated successfully in mock Jarvis"
+    }
+  }
+}

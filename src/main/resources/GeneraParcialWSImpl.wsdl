@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions targetNamespace="http://servicios.promociones.pangui.cl"
+             xmlns:impl="http://servicios.promociones.pangui.cl"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <!--WSDL created by Apache Axis version: 1.4 Built on Apr 22, 2006 (06:55:48 PDT)-->
+    <types>
+        <schema elementFormDefault="qualified" targetNamespace="http://servicios.promociones.pangui.cl"
+                xmlns="http://www.w3.org/2001/XMLSchema">
+            <element name="generaParcialWS">
+                <complexType>
+                    <sequence>
+                        <element name="usucode" type="xsd:string"/>
+                        <element name="prmcodusr" type="xsd:string"/>
+                    </sequence>
+                </complexType>
+            </element>
+            <element name="generaParcialWSResponse">
+                <complexType>
+                    <sequence>
+                        <element name="generaParcialWSReturn" type="xsd:string"/>
+                    </sequence>
+                </complexType>
+            </element>
+        </schema>
+    </types>
+
+    <message name="generaParcialWSRequest">
+
+        <part element="impl:generaParcialWS" name="parameters"/>
+
+    </message>
+
+    <message name="generaParcialWSResponse">
+
+        <part element="impl:generaParcialWSResponse" name="parameters"/>
+
+    </message>
+
+    <portType name="GeneraParcialWSImpl">
+
+        <operation name="generaParcialWS">
+
+            <input message="impl:generaParcialWSRequest" name="generaParcialWSRequest"/>
+
+            <output message="impl:generaParcialWSResponse" name="generaParcialWSResponse"/>
+
+        </operation>
+
+    </portType>
+
+    <binding name="GeneraParcialWSImplSoapBinding" type="impl:GeneraParcialWSImpl">
+
+        <binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <operation name="generaParcialWS">
+
+            <operation soapAction=""/>
+
+            <input name="generaParcialWSRequest">
+
+                <body use="literal"/>
+
+            </input>
+
+            <output name="generaParcialWSResponse">
+
+                <body use="literal"/>
+
+            </output>
+
+        </operation>
+
+    </binding>
+
+    <service name="GeneraParcialWSImplService">
+
+        <port binding="impl:GeneraParcialWSImplSoapBinding" name="GeneraParcialWSImpl">
+
+            <address location="http://localhost:8080/promociones-tope-new/services/GeneraParcialWSImpl"/>
+
+        </port>
+
+    </service>
+
+</definitions>

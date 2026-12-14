@@ -1,0 +1,52 @@
+# =====================================================================
+# Perfil LOCAL: Conexión a Servicios Simulados en Docker
+# =====================================================================
+spring:
+  cloud:
+    gcp:
+      project-id: core-commerce-prod
+      pubsub:
+        emulator-host: localhost:8086
+
+import:
+  jarvis-url: http://localhost:8089
+  get-mapping-seller-skus-url: http://localhost:8089/marketplace-jarvis-service/mapping/v1/skus/getSellerSkus?operatorCode={operatorCode}&sellerChannel={sellerChannel}&platformSkuId={platformSkuId}
+  get-mapping-seller-brand-url: http://localhost:8089/business-mapper/mapping/v1/brands/getSellerBrandId/{platformBrandId}?operatorCode={operatorCode}&sellerChannel={sellerChannel}
+  customer-segment-url: http://localhost:8089/v1/segments/{segmentId}/customers?tenant={tenant}&seller={seller}
+  business-unit-alias-list: tope,facl,faco,fape
+
+datasource:
+  # Oracle Pangui (Simulado en contenedor reparser-oracle-pangui:1521)
+  tope:
+    spf:
+      username: SPF_USER
+      password: spf_password
+      driver: oracle.jdbc.OracleDriver
+      url: jdbc:oracle:thin:@localhost:1521:FREE
+    srx:
+      username: SPF_USER
+      password: spf_password
+      driver: oracle.jdbc.OracleDriver
+      url: jdbc:oracle:thin:@localhost:1521:FREE
+
+  faco:
+    spf:
+      username: SPF_USER
+      password: spf_password
+      driver: oracle.jdbc.OracleDriver
+      url: jdbc:oracle:thin:@localhost:1521:FREE
+
+  fape:
+    spf:
+      username: SPF_USER
+      password: spf_password
+      driver: oracle.jdbc.OracleDriver
+      url: jdbc:oracle:thin:@localhost:1521:FREE
+
+  # PostgreSQL (Simulado en contenedor reparser-postgres-db:5435 para FACL)
+  facl:
+    spf:
+      username: spf_user
+      password: spf_password
+      driver: org.postgresql.Driver
+      url: jdbc:postgresql://localhost:5435/spf_db

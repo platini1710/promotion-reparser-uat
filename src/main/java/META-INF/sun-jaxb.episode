@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<bindings xmlns="http://java.sun.com/xml/ns/jaxb" if-exists="true" version="2.1">
+      
+    <!--
+
+Este archivo ha sido generado por Eclipse Implementation of JAXB v2.3.7 
+Visite https://eclipse-ee4j.github.io/jaxb-ri 
+Todas las modificaciones realizadas en este archivo se perderán si se vuelve a compilar el esquema de origen. 
+Generado el: 2026.12.11 a las 07:11:32 PM CLST 
+
+  -->
+      
+    <bindings xmlns:tns="http://servicios.promociones.pangui.cl" if-exists="true" scd="x-schema::tns">
+            
+        <schemaBindings map="false">
+                  
+            <package name="com.falabella.spf.soap.gen"/>
+                
+        </schemaBindings>
+            
+        <bindings if-exists="true" scd="tns:generaParcialWS">
+                  
+            <class ref="com.falabella.spf.soap.gen.GeneraParcialWS"/>
+                
+        </bindings>
+            
+        <bindings if-exists="true" scd="tns:generaParcialWSResponse">
+                  
+            <class ref="com.falabella.spf.soap.gen.GeneraParcialWSResponse"/>
+                
+        </bindings>
+          
+    </bindings>
+    
+</bindings>

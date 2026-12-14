@@ -1,0 +1,849 @@
+[
+  {
+    "createdAt": "2023-01-11T06:37:43.540Z",
+    "description": "Payment bin value",
+    "entityDomain": "payment",
+    "entityName": "bin",
+    "id": "61b17818-5964-5cf8-8c51-51d09130b8bb",
+    "isRuntime": true,
+    "name": "value",
+    "scope": [
+      "CONDITIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2023-01-11T06:37:43.540Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Shipping slotType",
+    "entityDomain": "shipping",
+    "entityName": "shippingGroup",
+    "id": "2d6c191c-05b5-531c-bdcd-25811789efe8",
+    "isRuntime": true,
+    "name": "slotType",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.156Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2022-06-13T09:07:00.849Z",
+    "description": "Style of the variant",
+    "entityDomain": "catalog",
+    "entityName": "style",
+    "id": "7197f4e9-6527-51bf-9481-c94d6cff58e7",
+    "isRuntime": false,
+    "name": "id",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:44.982Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2022-08-25T00:05:37.732Z",
+    "description": "Tax type",
+    "entityDomain": "pricing",
+    "entityName": "taxType",
+    "id": "cfb14f77-6d38-5c37-8f9f-9290f2261df8",
+    "isRuntime": true,
+    "name": "value",
+    "scope": [
+      "CONDITIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:44.908Z",
+    "url": null,
+    "values": [
+      "IVA"
+    ]
+  },
+  {
+    "createdAt": "2022-06-13T09:06:30.729Z",
+    "description": "ProductType of the variant",
+    "entityDomain": "catalog",
+    "entityName": "variant",
+    "id": "c7138ade-d2a5-5b3d-a04b-2f7c0e09817c",
+    "isRuntime": false,
+    "name": "productType",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:44.906Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Site name",
+    "entityDomain": "general",
+    "entityName": "site",
+    "id": "11942281-feb2-519d-a0e0-3eff0d651a97",
+    "isRuntime": false,
+    "name": "name",
+    "scope": [
+      "GENERAL"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:44.977Z",
+    "url": "https://www.falabella.services/promotion/definition/v1/entities",
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Shipping Delivery Method",
+    "entityDomain": "shipping",
+    "entityName": "shippingGroup",
+    "id": "ee1adf5c-037a-5609-898e-394dc851b241",
+    "isRuntime": true,
+    "name": "deliveryMethod",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.132Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Package Size of the variant",
+    "entityDomain": "catalog",
+    "entityName": "variant",
+    "id": "f7979c50-be34-5fdb-8887-7372e3da280f",
+    "isRuntime": true,
+    "name": "packageSize",
+    "scope": [
+      "CONDITIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:44.912Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Offer type",
+    "entityDomain": "promotion",
+    "entityName": "offer",
+    "id": "d5ccf5e4-91ea-59ff-a605-41c4e3a4f770",
+    "isRuntime": true,
+    "name": "offerType",
+    "scope": [
+      "OFFERS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.463Z",
+    "url": null,
+    "values": [
+      "Item discount",
+      "Cart discount",
+      "Shipping discount",
+      "BXGY discount",
+      "Group discount",
+      "Installment discount",
+      "Add Coupon To cart",
+      "Discount list",
+      "Tax discount"
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "id of the store",
+    "entityDomain": "general",
+    "entityName": "store",
+    "id": "6a8d1877-0196-5a79-b964-3a70def89f48",
+    "isRuntime": true,
+    "name": "id",
+    "scope": [
+      "GENERAL"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:44.932Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Payment issuer value",
+    "entityDomain": "payment",
+    "entityName": "issuer",
+    "id": "c397019a-6cf5-5712-9fc6-92f334584784",
+    "isRuntime": true,
+    "name": "value",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.092Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Name of the seller",
+    "entityDomain": "catalog",
+    "entityName": "offering",
+    "id": "45771fa3-ecae-5912-b005-c32cb1e79277",
+    "isRuntime": false,
+    "name": "sellerName",
+    "scope": [
+      "GENERAL"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.042Z",
+    "url": "https://www.falabella.services/promotion/definition/v1/entities",
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Id of the product",
+    "entityDomain": "catalog",
+    "entityName": "product",
+    "id": "336f602d-44ac-5e16-bdda-fb5ec49cf99d",
+    "isRuntime": false,
+    "name": "id",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.037Z",
+    "url": "https://www.falabella.services/promotion/definition/v1/entities",
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Shipping shippingAddressMunicipal",
+    "entityDomain": "shipping",
+    "entityName": "shippingGroup",
+    "id": "056371ef-536a-56ae-8e16-30b82e745601",
+    "isRuntime": true,
+    "name": "shippingAddressMunicipal",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.553Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Delivery cost for shipping group",
+    "entityDomain": "shipping",
+    "entityName": "shippingGroup",
+    "id": "aee10977-9f7d-5868-a59c-5c4292de3967",
+    "isRuntime": true,
+    "name": "deliveryCost",
+    "scope": [
+      "CONDITIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.146Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Id of the seller",
+    "entityDomain": "catalog",
+    "entityName": "offering",
+    "id": "318e28f9-f191-5fc5-95ae-269110d6a180",
+    "isRuntime": false,
+    "name": "sellerId",
+    "scope": [
+      "GENERAL"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:44.952Z",
+    "url": "https://www.falabella.services/promotion/definition/v1/entities",
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Discount value",
+    "entityDomain": "promotion",
+    "entityName": "offer",
+    "id": "06c74004-8697-5304-9462-59ff056f56ae",
+    "isRuntime": true,
+    "name": "discountValue",
+    "scope": [
+      "OFFERS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.265Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Id of the brand",
+    "entityDomain": "catalog",
+    "entityName": "brand",
+    "id": "58fce8d4-6672-562c-b98b-c765fb86e9d8",
+    "isRuntime": false,
+    "name": "id",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:44.941Z",
+    "url": "https://www.falabella.services/promotion/definition/v1/entities",
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "custom flags",
+    "entityDomain": "promotion",
+    "entityName": "customFlags",
+    "id": "a13b0ec1-0e0f-5053-aad9-627fe1d07996",
+    "isRuntime": true,
+    "name": "name",
+    "scope": [
+      "GENERAL"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.204Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Id of the Collection",
+    "entityDomain": "catalog",
+    "entityName": "collection",
+    "id": "b7944afa-c57d-597c-9a5c-edce4ada884a",
+    "isRuntime": false,
+    "name": "id",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.172Z",
+    "url": "https://www.falabella.services/promotion/definition/v1/entities",
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Shipping shippingAddressState",
+    "entityDomain": "shipping",
+    "entityName": "shippingGroup",
+    "id": "89284160-1d2a-527b-b4f2-1bf8e0872acf",
+    "isRuntime": true,
+    "name": "shippingAddressState",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.006Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Interest Rate",
+    "entityDomain": "promotion",
+    "entityName": "offer",
+    "id": "954ed363-bf29-54c5-9a7a-3383f48ffe77",
+    "isRuntime": true,
+    "name": "rate",
+    "scope": [
+      "OFFERS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.195Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Discount List ID",
+    "entityDomain": "promotion",
+    "entityName": "offer",
+    "id": "be93e73a-77c2-5c0d-914f-e91e1911e50f",
+    "isRuntime": true,
+    "name": "discountListId",
+    "scope": [
+      "OFFERS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.173Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "User Segment value",
+    "entityDomain": "user",
+    "entityName": "segment",
+    "id": "aea1b796-53cf-57a2-bda7-259fe6700397",
+    "isRuntime": true,
+    "name": "value",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.638Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Cart value",
+    "entityDomain": "cart",
+    "entityName": "cartTotal",
+    "id": "059e1f0b-4ce0-5a1f-8f7b-80358d52befc",
+    "isRuntime": true,
+    "name": "value",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.043Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Number of items to buy",
+    "entityDomain": "promotion",
+    "entityName": "item",
+    "id": "eb90eb81-0cd5-5c82-86ab-e5a7a11e4392",
+    "isRuntime": true,
+    "name": "qtyToBuy",
+    "scope": [
+      "CONDITIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.054Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Informative coupon code",
+    "entityDomain": "promotion",
+    "entityName": "offer",
+    "id": "f5336ed3-8ff9-513b-a35c-c39eae4d69fc",
+    "isRuntime": true,
+    "name": "informativeCouponCode",
+    "scope": [
+      "OFFERS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.281Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Shipping shippingAddressCity",
+    "entityDomain": "shipping",
+    "entityName": "shippingGroup",
+    "id": "254b06a5-8da1-5753-bcb6-77e73f38542b",
+    "isRuntime": true,
+    "name": "shippingAddressCity",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.156Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Shipping Logistics Class",
+    "entityDomain": "shipping",
+    "entityName": "shippingGroup",
+    "id": "4843bad6-fdf8-56e5-935d-003353d73850",
+    "isRuntime": true,
+    "name": "logisticsClass",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.134Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Id of the category",
+    "entityDomain": "catalog",
+    "entityName": "category",
+    "id": "6a1b4672-6223-522e-a6af-5208bd10141e",
+    "isRuntime": false,
+    "name": "id",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.253Z",
+    "url": "https://www.falabella.services/promotion/definition/v1/entities",
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Payment option value",
+    "entityDomain": "payment",
+    "entityName": "option",
+    "id": "4126c382-7d3d-57a2-98fb-7ec4a464a5ac",
+    "isRuntime": true,
+    "name": "value",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.100Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Payment provider value",
+    "entityDomain": "payment",
+    "entityName": "provider",
+    "id": "7813e998-f286-57ff-918d-6b27230a42a9",
+    "isRuntime": true,
+    "name": "value",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.494Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Price Type",
+    "entityDomain": "pricing",
+    "entityName": "item",
+    "id": "04fd5d16-6c28-5d8d-9468-968844230c73",
+    "isRuntime": true,
+    "name": "priceType",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.203Z",
+    "url": null,
+    "values": [
+      "cmr",
+      "event",
+      "internet",
+      "normal",
+      "employee"
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Discount type",
+    "entityDomain": "promotion",
+    "entityName": "offer",
+    "id": "b5956809-620d-5fe1-aca3-eb250ffa7296",
+    "isRuntime": true,
+    "name": "discountType",
+    "scope": [
+      "OFFERS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.223Z",
+    "url": null,
+    "values": [
+      "Amount off",
+      "Percentage off",
+      "Fixed price"
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Id of the variant",
+    "entityDomain": "catalog",
+    "entityName": "variant",
+    "id": "12e473f3-7f3c-57bb-8517-123e5aa76523",
+    "isRuntime": false,
+    "name": "id",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.099Z",
+    "url": "https://www.falabella.services/promotion/definition/v1/entities",
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-28T07:33:12.978Z",
+    "description": "Where the discount should be applied",
+    "entityDomain": "promotion",
+    "entityName": "item",
+    "id": "10a08732-9181-54ae-b062-c98533cf5847",
+    "isRuntime": true,
+    "name": "applyDiscountTo",
+    "scope": [
+      "ACTIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.268Z",
+    "url": null,
+    "values": [
+      "Lowest Price First",
+      "Highest Price First"
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Payment amount value",
+    "entityDomain": "payment",
+    "entityName": "amount",
+    "id": "e738dc2b-7e10-529c-9b7b-98e83757791a",
+    "isRuntime": true,
+    "name": "value",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.207Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Number of Installments",
+    "entityDomain": "promotion",
+    "entityName": "offer",
+    "id": "967d98ed-ad21-5ce7-90cb-47f821ada303",
+    "isRuntime": true,
+    "name": "numberOfInstallments",
+    "scope": [
+      "OFFERS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.238Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Price value",
+    "entityDomain": "pricing",
+    "entityName": "item",
+    "id": "c68899f9-4a7b-50f1-a2e3-d04cae19d80d",
+    "isRuntime": true,
+    "name": "value",
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.178Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Number of items to buy",
+    "entityDomain": "promotion",
+    "entityName": "item",
+    "id": "4eabf16f-262d-55a9-9ce3-05829883d5b4",
+    "isRuntime": true,
+    "name": "spend",
+    "scope": [
+      "CONDITIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.155Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:44:34.855Z",
+    "description": "Maximum discount",
+    "entityDomain": "promotion",
+    "entityName": "offer",
+    "id": "fee4cd24-c17e-5756-8ae3-c4baa856c837",
+    "isRuntime": true,
+    "name": "maxDiscount",
+    "scope": [
+      "OFFERS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.260Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Number of items to discount",
+    "entityDomain": "promotion",
+    "entityName": "item",
+    "id": "ea6e2247-07d8-5626-b8fb-522806625853",
+    "isRuntime": true,
+    "name": "qtyToDiscount",
+    "scope": [
+      "ACTIONS"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "number",
+    "updatedAt": "2022-10-30T17:22:45.186Z",
+    "url": null,
+    "values": [
+    ]
+  },
+  {
+    "createdAt": "2021-10-27T07:45:57.783Z",
+    "description": "Channel name",
+    "entityDomain": "general",
+    "entityName": "channel",
+    "id": "dc0c950d-1dc2-548c-a28d-4ea8fabec191",
+    "isRuntime": true,
+    "name": "name",
+    "scope": [
+      "GENERAL"
+    ],
+    "tenant": "80ef7ae6-c10b-4684-8b2f-79d0bb4d91b5",
+    "type": "string",
+    "updatedAt": "2022-10-30T17:22:45.272Z",
+    "url": null,
+    "values": [
+      "App",
+      "Web",
+      "Stores",
+      "MOBILE",
+      "IN_STORE",
+      "CALL_CENTER",
+      "POS",
+      "KIOSK",
+      "SCO",
+      "MPOS",
+      "SCAN_AND_GO",
+      "SODIMAC_APP"
+    ]
+  }
+]

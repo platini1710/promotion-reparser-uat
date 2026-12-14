@@ -1,0 +1,78 @@
+services:
+  # ===================================================================
+  # 1. Emulador Local de Google Cloud Pub/Sub (Puerto 8086)
+  # ===================================================================
+  pubsub-emulator:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    container_name: reparser-pubsub-emulator
+    ports:
+      - "8086:8085"
+    command: >
+      gcloud beta emulators pubsub start
+      --project=core-commerce-prod
+      --host-port=0.0.0.0:8085
+
+  # Inicializador automático para crear tópicos y suscripciones en el emulador
+  pubsub-init:
+    image: curlimages/curl:latest
+    container_name: reparser-pubsub-init
+    depends_on:
+      - pubsub-emulator
+    restart: "no"
+    entrypoint: >
+      /bin/sh -c "
+        echo 'Esperando a que el emulador Pub/Sub esté listo...';
+        while ! nc -z pubsub-emulator 8085; do sleep 1; done;
+        sleep 3;
+        echo 'Creando tópico de promociones...';
+        curl -s -X PUT http://pubsub-emulator:8085/v1/projects/core-commerce-prod/topics/jarvis-promotions;
+        echo 'Creando suscripción de promociones...';
+        curl -s -X PUT http://pubsub-emulator:8085/v1/projects/core-commerce-prod/subscriptions/promodef-promotion-pangui-subscription \
+          -H 'Content-Type: application/json' \
+          -d '{\"topic\":\"projects/core-commerce-prod/topics/jarvis-promotions\"}';
+        echo 'Creando tópico de dashboard...';
+        curl -s -X PUT http://pubsub-emulator:8085/v1/projects/core-commerce-prod/topics/store-promotion-events;
+        echo 'Tópicos y suscripciones Pub/Sub inicializados correctamente.';
+      "
+
+  # ===================================================================
+  # 2. Base de Datos Oracle para Pangui / SPF (TOPE, FACO, FAPE)
+  # ===================================================================
+  oracle-pangui:
+    image: gvenzl/oracle-free:latest
+    container_name: reparser-oracle-pangui
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: admin_password
+      APP_USER: SPF_USER
+      APP_USER_PASSWORD: spf_password
+    volumes:
+      - ./docker/oracle-init:/docker-entrypoint-initdb.d
+
+  # ===================================================================
+  # 3. Base de Datos PostgreSQL para FACL (Puerto 5435 para evitar colisión)
+  # ===================================================================
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: reparser-postgres-db
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_DB: spf_db
+      POSTGRES_USER: spf_user
+      POSTGRES_PASSWORD: spf_password
+    volumes:
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d
+
+  # ===================================================================
+  # 4. Mock Server (WireMock) para API de Segmentos, Jarvis y Mappers
+  # ===================================================================
+  wiremock:
+    image: wiremock/wiremock:latest
+    container_name: reparser-mock-apis
+    ports:
+      - "8089:8080"
+    command: ["--global-response-templating"]
+    volumes:
+      - ./docker/wiremock:/home/wiremock

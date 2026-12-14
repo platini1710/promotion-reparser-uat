@@ -1,0 +1,250 @@
+# yamllint disable rule:line-length rule:document-start
+include:
+  - project: "digital-retail/ci-reuse/lint/markdown"
+    file: ".gitlab-ci.yml"
+  - project: "digital-retail/ci-reuse/lint/yaml"
+    file: ".gitlab-ci.yml"
+  - project: "digital-retail/ci-reuse/build/docker"
+    file: ".gitlab-ci.yml"
+    ref: stores
+  - project: "digital-retail/ci-reuse/lint/helm"
+    file: ".gitlab-ci.yml"
+  - project: "digital-retail/ci-reuse/deploy/gcloud/helm3"
+    file: ".gitlab-ci.yml"
+    ref: stores
+
+variables:
+  YAMLLINT_INPUT: ".gitlab-ci.yml"
+  CI_PROJECT_NAME: "jarvis-pangui-transformer"
+  HELM_PATH: "deployment/charts/${CI_PROJECT_NAME}"
+  PROJECT_ID: ${GCP_PROJECT_ID}
+  DC_TARGET_LANG: "java"
+
+stages:
+  - lint
+  - test
+  - buildJar
+  - build
+  # - audit
+  - staging-deploy
+  - prod-deploy
+
+helm:
+  tags:
+    - gitlab-shared-runners-v15
+
+markdown:
+  tags:
+    - gitlab-shared-runners-v15
+
+yaml:
+  tags:
+    - gitlab-shared-runners-v15
+
+dockerfile:
+  tags:
+    - gitlab-shared-runners-v15
+
+# checkstyle:
+#   stage: lint
+#   image: zenika/alpine-maven
+#   script:
+#     - "gradle --version"
+#     # - "gradle clean checkStyle"
+#   artifacts:
+#     paths:
+#       - build/reports/checkstyle/*
+#     expire_in: 1 week
+#   tags:
+#     - gitlab-shared-runners-v15
+
+# tests:
+#   stage: test
+#   image: gradle:7.0.2-jdk11
+#   before_script:
+#     - apk add --no-cache libc6-compat
+#   script:
+#     - "mvn clean test package"
+#     # yamllint disable-line rule:line-length
+#     - cp $HOME/.m2/repository/org/projectlombok/lombok/*/*.jar target/.
+#   artifacts:
+#     paths:
+#       - target/classes
+#       - target/*.jar
+#       - target/jacoco/jacoco.xml
+#     expire_in: 1 week
+
+#   tags:
+#     - gitlab-shared-runners-v15
+
+################################
+# maven build
+################################
+
+build:maven:
+  stage: buildJar
+  image: yannoff/maven:3.8.5-openjdk-17-alpine
+  script:
+    - echo "Compiling the code..."
+    - mvn package
+  artifacts:
+    paths:
+      - target
+    expire_in: 1 week
+  tags:
+    - gitlab-shared-runners-v15
+
+container:
+  needs:
+    - "build:maven"
+
+container:main:
+  needs:
+    - "build:maven"
+
+container:tag:
+  needs:
+    - "build:maven"
+
+# yamllint disable rule:line-length
+deploy_staging:
+  extends: .helm_deploy
+  stage: staging-deploy
+  environment:
+    name: staging
+  variables:
+    K8_CLUSTER_NAME: ${K8_CLUSTER_NAME}
+    K8_CLUSTER_REGION: ${K8_CLUSTER_REGION}
+    K8_NAMESPACE: ${K8_NAMESPACE}
+    HELM_RELEASE_NAME: ${CI_PROJECT_NAME}
+    HELM_OPTS: --set-string image.pullSecret.registry=${CI_REGISTRY}
+      --set-string image.pullSecret.username=${GRP_REGISTRY_USER}
+      --set-string image.pullSecret.password=${GRP_REGISTRY_PASS}
+      --set-string envVars.PROJECT_ID=${GCP_PROJECT_ID}
+      --set-string envVars.GCP_PROJECT=${GCP_PROJECT}
+      --set-string envVars.DL_SUBSCRIPTION=${DL_SUBSCRIPTION}
+      --set-string envVars.PROMOTION_SUBSCRIPTION=${PROMOTION_SUBSCRIPTION}
+      --set-string envVars.CLOUD_FAPE_DB_SPF_DB_HOST="127.0.0.1"
+      --set-string envVars.CLOUD_FAPE_DB_SPF_PORT="5432"
+      --set-string envVars.CLOUD_FAPE_DB_SPF_USERNAME="admin-promo"
+      --set-string envVars.CLOUD_FAPE_DB_SPF_PASSWORD=${CLOUD_FAPE_DB_SPF_PASSWORD_UAT}
+      --set-string envVars.CLOUD_TOPE_DB_SPF_DB_HOST="127.0.0.1"
+      --set-string envVars.CLOUD_TOPE_DB_SPF_PORT="5432"
+      --set-string envVars.CLOUD_TOPE_DB_SPF_USERNAME="admin-promo-corp-reparser"
+      --set-string envVars.CLOUD_TOPE_DB_SPF_PASSWORD=${CLOUD_TOPE_DB_SPF_PASSWORD_UAT}
+      --set-string envVars.FAPE_DB_SPF_DRIVER=${FAPE_DB_SPF_DRIVER}
+      --set-string envVars.FAPE_DB_SPF_PASSWORD=${FAPE_DB_SPF_PASSWORD}
+      --set-string envVars.FAPE_DB_SPF_URL=${FAPE_DB_SPF_URL}
+      --set-string envVars.FAPE_DB_SPF_USERNAME=${FAPE_DB_SPF_USERNAME}
+      --set-string envVars.FACL_DB_SPF_DRIVER=${FACL_DB_SPF_DRIVER}
+      --set-string envVars.FACL_DB_SPF_PASSWORD=${FACL_DB_SPF_PASSWORD}
+      --set-string envVars.FACL_DB_SPF_URL=${FACL_DB_SPF_URL}
+      --set-string envVars.FACL_DB_SPF_USERNAME=${FACL_DB_SPF_USERNAME}
+      --set-string envVars.FACL_DB_SRX_DRIVER=${FACL_DB_SRX_DRIVER}
+      --set-string envVars.FACL_DB_SRX_PASSWORD=${FACL_DB_SRX_PASSWORD}
+      --set-string envVars.FACL_DB_SRX_URL=${FACL_DB_SRX_URL}
+      --set-string envVars.FACL_DB_SRX_USERNAME=${FACL_DB_SRX_USERNAME}
+      --set-string envVars.FACO_DB_SPF_DRIVER=${FACO_DB_SPF_DRIVER}
+      --set-string envVars.FACO_DB_SPF_PASSWORD=${FACO_DB_SPF_PASSWORD}
+      --set-string envVars.FACO_DB_SPF_URL=${FACO_DB_SPF_URL}
+      --set-string envVars.FACO_DB_SPF_USERNAME=${FACO_DB_SPF_USERNAME}
+      --set-string envVars.FACO_DB_SRX_DRIVER=${FACO_DB_SRX_DRIVER}
+      --set-string envVars.FACO_DB_SRX_PASSWORD=${FACO_DB_SRX_PASSWORD}
+      --set-string envVars.FACO_DB_SRX_URL=${FACO_DB_SRX_URL}
+      --set-string envVars.FACO_DB_SRX_USERNAME=${FACO_DB_SRX_USERNAME}
+      --set-string envVars.TOCL_DB_SPF_DRIVER=${TOCL_DB_SPF_DRIVER}
+      --set-string envVars.TOCL_DB_SPF_PASSWORD=${TOCL_DB_SPF_PASSWORD}
+      --set-string envVars.TOCL_DB_SPF_URL=${TOCL_DB_SPF_URL}
+      --set-string envVars.TOCL_DB_SPF_USERNAME=${TOCL_DB_SPF_USERNAME}
+      --set-string envVars.TOPE_SOAP_WS_URL=${TOPE_SOAP_WS_URL}
+      --set-string envVars.JARVIS_URL=${JARVIS_URL}
+      --set-string envVars.UPDATE_JARVIS_TOKEN=${UPDATE_JARVIS_TOKEN}
+      --set-string envVars.GCP_SECRETS_PROJECT=${GCP_SECRETS_PROJECT}
+      --set-string envVars.ENABLE_DASHBOARD=${ENABLE_DASHBOARD}
+      --set-string envVars.ENABLE_SYSTEM_EVENTS=${ENABLE_SYSTEM_EVENTS}
+      --set-string envVars.DASHBOARD_TOPIC_NAME=${DASHBOARD_TOPIC_NAME}
+      --set-string envVars.CAMPAIGN_NAME=${CAMPAIGN_NAME}
+      --set-string envVars.BRAND_MAPPER_URL=${BRAND_MAPPER_URL}
+      --set-string envVars.SKU_MAPPER_URL=${SKU_MAPPER_URL}
+      --set-string envVars.USER_CODE=${USER_CODE}
+      --set-string envVars.PROFILE=${PROFILE}
+      --set-string envVars.ENABLE_DUPLICATES_CHECK=${ENABLE_DUPLICATES_CHECK}
+      --values deployment/charts/config/values-${CI_ENVIRONMENT_NAME}.yaml
+  when: manual
+  tags:
+    - gitlab-shared-runners-v15
+  only:
+    - mergecloud
+
+# yamllint enable
+################################
+# environment: production
+################################
+
+# yamllint disable rule:line-length
+deploy_production:
+  extends: .helm_deploy
+  stage: prod-deploy
+  environment:
+    name: production
+  variables:
+    K8_CLUSTER_NAME: ${K8_CLUSTER_NAME}
+    K8_CLUSTER_REGION: ${K8_CLUSTER_REGION}
+    K8_NAMESPACE: ${K8_NAMESPACE}
+    HELM_RELEASE_NAME: ${CI_PROJECT_NAME}
+    HELM_OPTS: --set-string image.pullSecret.registry=${CI_REGISTRY}
+      --set-string image.pullSecret.username=${GRP_REGISTRY_USER}
+      --set-string image.pullSecret.password=${GRP_REGISTRY_PASS}
+      --set-string envVars.PROJECT_ID=${GCP_PROJECT_ID}
+      --set-string envVars.GCP_PROJECT=${GCP_PROJECT}
+      --set-string envVars.DL_SUBSCRIPTION=${DL_SUBSCRIPTION}
+      --set-string envVars.PROMOTION_SUBSCRIPTION=${PROMOTION_SUBSCRIPTION}
+      --set-string envVars.CLOUD_FAPE_DB_SPF_DB_HOST="127.0.0.1"
+      --set-string envVars.CLOUD_FAPE_DB_SPF_PORT="5432"
+      --set-string envVars.CLOUD_FAPE_DB_SPF_USERNAME="admin-promo-corp-reparser"
+      --set-string envVars.CLOUD_FAPE_DB_SPF_PASSWORD=${CLOUD_FAPE_DB_SPF_PASSWORD_PRD}
+      --set-string envVars.CLOUD_TOPE_DB_SPF_DB_HOST="127.0.0.1"
+      --set-string envVars.CLOUD_TOPE_DB_SPF_PORT="5432"
+      --set-string envVars.CLOUD_TOPE_DB_SPF_USERNAME="admin-promo-corp-reparser"
+      --set-string envVars.CLOUD_TOPE_DB_SPF_PASSWORD=${CLOUD_TOPE_DB_SPF_PASSWORD_PRD}
+      --set-string envVars.FACL_DB_SPF_DRIVER=${FACL_DB_SPF_DRIVER}
+      --set-string envVars.FACL_DB_SPF_PASSWORD=${FACL_DB_SPF_PASSWORD}
+      --set-string envVars.FACL_DB_SPF_URL=${FACL_DB_SPF_URL}
+      --set-string envVars.FACL_DB_SPF_USERNAME=${FACL_DB_SPF_USERNAME}
+      --set-string envVars.FACL_DB_SRX_DRIVER=${FACL_DB_SRX_DRIVER}
+      --set-string envVars.FACL_DB_SRX_PASSWORD=${FACL_DB_SRX_PASSWORD}
+      --set-string envVars.FACL_DB_SRX_URL=${FACL_DB_SRX_URL}
+      --set-string envVars.FACL_DB_SRX_USERNAME=${FACL_DB_SRX_USERNAME}
+      --set-string envVars.FACO_DB_SPF_DRIVER=${FACO_DB_SPF_DRIVER}
+      --set-string envVars.FACO_DB_SPF_PASSWORD=${FACO_DB_SPF_PASSWORD}
+      --set-string envVars.FACO_DB_SPF_URL=${FACO_DB_SPF_URL}
+      --set-string envVars.FACO_DB_SPF_USERNAME=${FACO_DB_SPF_USERNAME}
+      --set-string envVars.FACO_DB_SRX_DRIVER=${FACO_DB_SRX_DRIVER}
+      --set-string envVars.FACO_DB_SRX_PASSWORD=${FACO_DB_SRX_PASSWORD}
+      --set-string envVars.FACO_DB_SRX_URL=${FACO_DB_SRX_URL}
+      --set-string envVars.FACO_DB_SRX_USERNAME=${FACO_DB_SRX_USERNAME}
+      --set-string envVars.TOCL_DB_SPF_DRIVER=${TOCL_DB_SPF_DRIVER}
+      --set-string envVars.TOCL_DB_SPF_PASSWORD=${TOCL_DB_SPF_PASSWORD}
+      --set-string envVars.TOCL_DB_SPF_URL=${TOCL_DB_SPF_URL}
+      --set-string envVars.TOCL_DB_SPF_USERNAME=${TOCL_DB_SPF_USERNAME}
+      --set-string envVars.TOPE_SOAP_WS_URL=${TOPE_SOAP_WS_URL}
+      --set-string envVars.JARVIS_URL=${JARVIS_URL}
+      --set-string envVars.UPDATE_JARVIS_TOKEN=${UPDATE_JARVIS_TOKEN}
+      --set-string envVars.GCP_SECRETS_PROJECT=${GCP_SECRETS_PROJECT}
+      --set-string envVars.ENABLE_DASHBOARD=${ENABLE_DASHBOARD}
+      --set-string envVars.ENABLE_SYSTEM_EVENTS=${ENABLE_SYSTEM_EVENTS}
+      --set-string envVars.DASHBOARD_TOPIC_NAME=${DASHBOARD_TOPIC_NAME}
+      --set-string envVars.CAMPAIGN_NAME=${CAMPAIGN_NAME}
+      --set-string envVars.BRAND_MAPPER_URL=${BRAND_MAPPER_URL}
+      --set-string envVars.SKU_MAPPER_URL=${SKU_MAPPER_URL}
+      --set-string envVars.USER_CODE=${USER_CODE}
+      --set-string envVars.PROFILE=${PROFILE}
+      --set-string envVars.ENABLE_DUPLICATES_CHECK=${ENABLE_DUPLICATES_CHECK}
+      --values deployment/charts/config/values-${CI_ENVIRONMENT_NAME}.yaml
+  only:
+    - tags
+    - fape_issue
+    - faco_issue
+  when: manual
+  tags:
+    - gitlab-shared-runners-v15

@@ -1,0 +1,93 @@
+# Default values for search-api.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+minAvailable: 1
+autoscaling:
+  enabled: false
+
+image:
+  repository: nginx
+  tag: latest
+  pullPolicy: IfNotPresent
+  pullSecret:
+    enabled: true
+    registry: https://hub.docker.com
+    username: username
+    password: password
+
+service:
+  type: ClusterIP
+  port: 8080
+  canary:
+    name: beta
+    enabled: false
+
+ingress:
+  enabled: false
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # kubernetes.io/tls-acme: "true"
+  uriPrefix: /
+  hosts:
+    - chart-example.local
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
+egress:
+  enabled: false
+  hosts:
+    - chart-example.local
+
+environment:
+  name: dev
+
+datadog:
+  env: dev
+
+pod:
+  livenessProbe:
+    enabled: true
+    initialDelaySeconds: 0
+    periodSeconds: 10
+    timeoutSeconds: 1
+    failureThreshold: 9
+    successThreshold: 1
+
+  readinessProbe:
+    enabled: true
+    initialDelaySeconds: 0
+    periodSeconds: 10
+    timeoutSeconds: 1
+    failureThreshold: 3
+    successThreshold: 1
+
+resources: {}
+  # We usually recommend not to specify default resources and to leave this as a conscious
+  # choice for the user. This also increases chances charts run on environments with little
+  # resources, such as Minikube. If you do want to specify resources, uncomment the following
+  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
+  # limits:
+  #  cpu: 100m
+  #  memory: 128Mi
+  # requests:
+  #  cpu: 100m
+  #  memory: 128Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+podAntiAffinity: true
+
+envVars: {}
+
+jwt:
+  enabled: false
+
+gcp:
+  enabled: false
+

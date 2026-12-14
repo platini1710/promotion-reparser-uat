@@ -1,0 +1,868 @@
+[
+  {
+    "id": "51cfb1c1-bb80-5698-bc12-78852b9dbcd9",
+    "name": "qtyToDiscount",
+    "description": "Number of items to discount",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "ACTIONS"
+    ],
+    "values": [],
+    "entityName": "item",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.065Z",
+    "url": null
+  },
+  {
+    "id": "17943208-cdfd-52be-bce9-a7b815193700",
+    "name": "value",
+    "description": "User Segment value",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "segment",
+    "entityDomain": "user",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.078Z",
+    "url": null
+  },
+  {
+    "id": "c5326663-48e4-5ab3-8fa9-5bff2ea9b9c5",
+    "name": "value",
+    "description": "Price value",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS"
+    ],
+    "values": [],
+    "entityName": "item",
+    "entityDomain": "pricing",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:00.991Z",
+    "url": null
+  },
+  {
+    "id": "6da140b4-68df-595c-b65e-080b3efc2417",
+    "name": "spend",
+    "description": "Number of items to buy",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS"
+    ],
+    "values": [],
+    "entityName": "item",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.073Z",
+    "url": null
+  },
+  {
+    "id": "ebcc3cbd-ad99-5767-a820-5d0ed929cfc8",
+    "name": "value",
+    "description": "Cart value",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS"
+    ],
+    "values": [],
+    "entityName": "cartTotal",
+    "entityDomain": "cart",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.052Z",
+    "url": null
+  },
+  {
+    "id": "226168ea-5c93-5f3c-83da-74e30192eaac",
+    "name": "offerType",
+    "description": "Offer type",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "OFFERS"
+    ],
+    "values": [
+      "Item discount",
+      "Cart discount",
+      "Shipping discount",
+      "BXGY discount",
+      "Group discount",
+      "Installment discount",
+      "Add Coupon To cart",
+      "Discount list",
+      "Tax discount"
+    ],
+    "entityName": "offer",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.098Z",
+    "url": null
+  },
+  {
+    "id": "763c5f9e-4409-5d2f-929b-d81fbd4f468c",
+    "name": "id",
+    "description": "Id of the product",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "product",
+    "entityDomain": "catalog",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2023-04-05T12:20:43.453Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  },
+  {
+    "id": "f41a517a-ecbd-5624-98ab-8c74116454d6",
+    "name": "discountType",
+    "description": "Discount type",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "OFFERS"
+    ],
+    "values": [
+      "Amount off",
+      "Percentage off",
+      "Fixed price"
+    ],
+    "entityName": "offer",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.083Z",
+    "url": null
+  },
+  {
+    "id": "109c7c02-f7e4-5790-b6b5-1020242face2",
+    "name": "sellerName",
+    "description": "Name of the seller",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "GENERAL"
+    ],
+    "values": [],
+    "entityName": "offering",
+    "entityDomain": "catalog",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2023-04-05T12:20:43.336Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  },
+  {
+    "id": "cabd48c0-e552-579a-9b0f-12c5879e58c5",
+    "name": "name",
+    "description": "custom flags",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "GENERAL"
+    ],
+    "values": [],
+    "entityName": "customFlags",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.255Z",
+    "url": null
+  },
+  {
+    "id": "119e1ad1-14e4-5f1b-b77e-c1c24f0a1ca2",
+    "name": "maxDiscount",
+    "description": "Maximum discount",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "OFFERS"
+    ],
+    "values": [],
+    "entityName": "offer",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.152Z",
+    "url": null
+  },
+  {
+    "id": "8497581c-1d85-561e-810f-1ee40d959f79",
+    "name": "logisticsClass",
+    "description": "Shipping Logistics Class",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "shippingGroup",
+    "entityDomain": "shipping",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.163Z",
+    "url": null
+  },
+  {
+    "id": "714f6c5d-655f-5197-b656-5ed97df51720",
+    "name": "rate",
+    "description": "Interest Rate",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "OFFERS"
+    ],
+    "values": [],
+    "entityName": "offer",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.093Z",
+    "url": null
+  },
+  {
+    "id": "e1258c38-c2bf-5cd8-9fd5-97bc97ac8322",
+    "name": "id",
+    "description": "id of the store",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "GENERAL"
+    ],
+    "values": [],
+    "entityName": "store",
+    "entityDomain": "general",
+    "createdAt": "2021-07-30T08:04:00.902Z",
+    "updatedAt": "2022-11-25T11:24:01.054Z",
+    "url": null
+  },
+  {
+    "id": "e33872eb-b32d-5fe3-8fb5-024ed1f10494",
+    "name": "value",
+    "description": "Payment amount value",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS"
+    ],
+    "values": [],
+    "entityName": "amount",
+    "entityDomain": "payment",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.200Z",
+    "url": null
+  },
+  {
+    "id": "c8523765-d9fe-53cf-b493-d051e61d3e46",
+    "name": "value",
+    "description": "Payment option value",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "option",
+    "entityDomain": "payment",
+    "createdAt": "2021-07-30T08:04:00.902Z",
+    "updatedAt": "2022-11-25T11:24:01.094Z",
+    "url": null
+  },
+  {
+    "id": "0cda26c0-a202-5c42-9880-9d9ba4d6a567",
+    "name": "value",
+    "description": "Payment provider value",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "provider",
+    "entityDomain": "payment",
+    "createdAt": "2021-07-30T08:04:00.902Z",
+    "updatedAt": "2022-11-25T11:24:01.190Z",
+    "url": null
+  },
+  {
+    "id": "ca3c1baa-bb83-5318-a737-030442c01427",
+    "name": "name",
+    "description": "Site name",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "GENERAL"
+    ],
+    "values": [],
+    "entityName": "site",
+    "entityDomain": "general",
+    "createdAt": "2021-07-30T08:04:00.902Z",
+    "updatedAt": "2023-04-05T12:20:43.311Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  },
+  {
+    "id": "30f63a75-91a0-52eb-85ad-9d0f71f23434",
+    "name": "sellerId",
+    "description": "Id of the seller",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "GENERAL"
+    ],
+    "values": [],
+    "entityName": "offering",
+    "entityDomain": "catalog",
+    "createdAt": "2021-07-30T08:04:00.902Z",
+    "updatedAt": "2023-04-05T12:20:43.313Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  },
+  {
+    "id": "345a5e53-b667-5ed7-9e16-58681b5964ab",
+    "name": "id",
+    "description": "Id of the category",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "category",
+    "entityDomain": "catalog",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2023-04-05T12:20:43.324Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  },
+  {
+    "id": "2bab7074-60ac-5fde-9c40-43c9c87a5a79",
+    "name": "value",
+    "description": "Payment issuer value",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "issuer",
+    "entityDomain": "payment",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.122Z",
+    "url": null
+  },
+  {
+    "id": "a44aa96f-e3e8-54f2-b47e-626193032baa",
+    "name": "shippingAddressMunicipal",
+    "description": "Shipping shippingAddressMunicipal",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "shippingGroup",
+    "entityDomain": "shipping",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.125Z",
+    "url": null
+  },
+  {
+    "id": "7878a0e2-394f-5d67-93fd-57eae404b504",
+    "name": "discountListCode",
+    "description": "Discount List code",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "OFFERS"
+    ],
+    "values": [],
+    "entityName": "offer",
+    "entityDomain": "promotion",
+    "createdAt": "2021-12-21T09:19:30.410Z",
+    "updatedAt": "2022-11-25T11:24:01.139Z",
+    "url": null
+  },
+  {
+    "id": "80327ea7-a728-5a98-a914-c90937a8e59b",
+    "name": "qtyToBuy",
+    "description": "Number of items to buy",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS"
+    ],
+    "values": [],
+    "entityName": "item",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.549Z",
+    "url": null
+  },
+  {
+    "id": "be8671bc-1bd8-5f60-af63-572c9d123301",
+    "name": "discountListId",
+    "description": "Discount List ID",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "OFFERS"
+    ],
+    "values": [],
+    "entityName": "offer",
+    "entityDomain": "promotion",
+    "createdAt": "2021-12-21T09:19:30.410Z",
+    "updatedAt": "2023-05-05T07:51:17.109Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/discount-lists"
+  },
+  {
+    "id": "d4e1533a-6790-5d96-ad85-f2e7ed6c0b24",
+    "name": "id",
+    "description": "Id of the brand",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "brand",
+    "entityDomain": "catalog",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2023-04-05T12:20:43.403Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  },
+  {
+    "id": "b474139c-b3fb-578a-b9a3-3e45c9dba245",
+    "name": "slotType",
+    "description": "Shipping slotType",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "shippingGroup",
+    "entityDomain": "shipping",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.061Z",
+    "url": null
+  },
+  {
+    "id": "857adf94-c1e3-5b25-9e7d-4699831001f5",
+    "name": "productType",
+    "description": "ProductType of the variant",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "variant",
+    "entityDomain": "catalog",
+    "createdAt": "2022-06-07T11:15:33.541Z",
+    "updatedAt": "2023-04-05T12:20:43.369Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  },
+  {
+    "id": "569bb5c5-0695-54fa-885a-a30b0dec0859",
+    "name": "id",
+    "description": "Style of the variant",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "style",
+    "entityDomain": "catalog",
+    "createdAt": "2022-06-08T05:05:34.035Z",
+    "updatedAt": "2022-11-25T11:24:01.255Z",
+    "url": null
+  },
+  {
+    "id": "6d073472-89e7-5ccb-9f60-b211bd611652",
+    "name": "packageSize",
+    "description": "Package Size of the variant",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "variant",
+    "entityDomain": "catalog",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.295Z",
+    "url": null
+  },
+  {
+    "id": "e3b859b7-4e84-5521-8b0c-c13b4e2110eb",
+    "name": "numberOfInstallments",
+    "description": "Number of Installments",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "OFFERS"
+    ],
+    "values": [],
+    "entityName": "offer",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-30T08:04:00.902Z",
+    "updatedAt": "2022-11-25T11:24:01.190Z",
+    "url": null
+  },
+  {
+    "id": "0c82986a-4b74-53c7-a496-5fea5925a696",
+    "name": "value",
+    "description": "Tax type",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS"
+    ],
+    "values": [
+      "IVA"
+    ],
+    "entityName": "taxType",
+    "entityDomain": "pricing",
+    "createdAt": "2022-08-18T02:09:28.861Z",
+    "updatedAt": "2022-11-25T11:24:01.197Z",
+    "url": null
+  },
+  {
+    "id": "b38ddd58-ab05-57c9-afd2-0916a540717b",
+    "name": "id",
+    "description": "Id of the variant",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "variant",
+    "entityDomain": "catalog",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2023-04-05T12:20:43.422Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  },
+  {
+    "id": "5bf4ab90-4803-5bf3-81e9-28ba5be6eb8c",
+    "name": "id",
+    "description": "Id of the Collection",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "collection",
+    "entityDomain": "catalog",
+    "createdAt": "2021-07-30T08:04:00.902Z",
+    "updatedAt": "2023-04-05T12:20:43.310Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  },
+  {
+    "id": "ce0baae1-5f0a-5f38-9998-182d6ccf442e",
+    "name": "value",
+    "description": "Payment bin value",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "bin",
+    "entityDomain": "payment",
+    "createdAt": "2022-12-01T12:24:12.177Z",
+    "updatedAt": "2022-12-01T12:24:12.177Z",
+    "url": null
+  },
+  {
+    "id": "3e9352a5-93a7-5534-a703-f549cee89936",
+    "name": "priceType",
+    "description": "Price Type",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [
+      "cmr",
+      "event",
+      "internet",
+      "normal",
+      "employee"
+    ],
+    "entityName": "item",
+    "entityDomain": "pricing",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.272Z",
+    "url": null
+  },
+  {
+    "id": "e466a985-f2b5-5826-adc4-f598e8bb9d41",
+    "name": "applyDiscountTo",
+    "description": "Where the discount should be applied",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "ACTIONS"
+    ],
+    "values": [
+      "Lowest Price First",
+      "Highest Price First"
+    ],
+    "entityName": "item",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.188Z",
+    "url": null
+  },
+  {
+    "id": "c5f725d0-5406-5c73-805b-a38e5f2ed06c",
+    "name": "deliveryCost",
+    "description": "Delivery cost for shipping group",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS"
+    ],
+    "values": [],
+    "entityName": "shippingGroup",
+    "entityDomain": "shipping",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.226Z",
+    "url": null
+  },
+  {
+    "id": "2f4a8c99-f556-58ae-9a90-3c581509f689",
+    "name": "informativeCouponCode",
+    "description": "Informative coupon code",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "OFFERS"
+    ],
+    "values": [],
+    "entityName": "offer",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-30T08:04:00.902Z",
+    "updatedAt": "2022-11-25T11:24:01.263Z",
+    "url": null
+  },
+  {
+    "id": "9f97f59b-1b5b-5b8b-9dea-4d06c559c0f1",
+    "name": "name",
+    "description": "Channel name",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "GENERAL"
+    ],
+    "values": [
+      "App",
+      "Web",
+      "Stores",
+      "MOBILE",
+      "IN_STORE",
+      "CALL_CENTER",
+      "POS",
+      "KIOSK",
+      "SCO",
+      "MPOS",
+      "SCAN_AND_GO",
+      "SODIMAC_APP"
+    ],
+    "entityName": "channel",
+    "entityDomain": "general",
+    "createdAt": "2021-07-29T14:39:10.162Z",
+    "updatedAt": "2022-11-25T11:24:01.315Z",
+    "url": null
+  },
+  {
+    "id": "a657ab59-f031-5f39-bdbc-714f833da3fa",
+    "name": "discountValue",
+    "description": "Discount value",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "number",
+    "isRuntime": true,
+    "scope": [
+      "OFFERS"
+    ],
+    "values": [],
+    "entityName": "offer",
+    "entityDomain": "promotion",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.551Z",
+    "url": null
+  },
+  {
+    "id": "0ea209de-faff-5b62-99d9-73af9c38e56c",
+    "name": "deliveryMethod",
+    "description": "Shipping Delivery Method",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "shippingGroup",
+    "entityDomain": "shipping",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.230Z",
+    "url": null
+  },
+  {
+    "id": "b89534ae-2bce-5f30-8aac-b40b816530d6",
+    "name": "shippingAddressState",
+    "description": "Shipping shippingAddressState",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "shippingGroup",
+    "entityDomain": "shipping",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.676Z",
+    "url": null
+  },
+  {
+    "id": "22cbf251-f50d-544b-84db-e3275145a4c9",
+    "name": "shippingAddressCity",
+    "description": "Shipping shippingAddressCity",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "shippingGroup",
+    "entityDomain": "shipping",
+    "createdAt": "2021-07-29T23:00:10.863Z",
+    "updatedAt": "2022-11-25T11:24:01.202Z",
+    "url": null
+  },
+  {
+    "id": "badacba9-aea8-510f-8fec-cc552304ae71",
+    "name": "sponsorType",
+    "description": "sponsor type",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": true,
+    "scope": [
+      "SETTING"
+    ],
+    "values": [
+      "f.com",
+      "seller"
+    ],
+    "entityName": "sponsorship",
+    "entityDomain": "promotion",
+    "createdAt": "2023-03-09T10:54:00.910Z",
+    "updatedAt": "2023-03-09T10:54:00.910Z",
+    "url": null
+  },
+  {
+    "id": "570d7921-a7a7-57c0-87c1-d1238af095e5",
+    "name": "name",
+    "description": "Season of the variant",
+    "tenant": "1bd5d1ed-0329-4574-9132-6a3e74218608",
+    "type": "string",
+    "isRuntime": false,
+    "scope": [
+      "CONDITIONS",
+      "ACTIONS",
+      "EXCLUSIONS"
+    ],
+    "values": [],
+    "entityName": "season",
+    "entityDomain": "catalog",
+    "createdAt": "2023-05-05T07:58:36.498Z",
+    "updatedAt": "2023-05-05T07:58:36.498Z",
+    "url": "https://commerce.osmos.services/promotion/definition/v1/entities"
+  }
+]
