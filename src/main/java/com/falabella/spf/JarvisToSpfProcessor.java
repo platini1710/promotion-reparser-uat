@@ -451,7 +451,7 @@ public class JarvisToSpfProcessor {
                         //panguiPromoXmlGenerator.generarParcial(spfPromocion.getSellerAlias(), prmcode,"activar");
 
                         PubSubLog pubSubLog = loggerService.getContext(EVENT_PROCESSED);
-                        Boolean anyErrors = !pubSubLog.getError().isEmpty() ? true : false;
+                        Boolean anyErrors = pubSubLog.getError() != null && !pubSubLog.getError().isEmpty();
                         if (anyErrors) {
                             pubSubLog.setEventType(EVENT_FAILED);
                         }
@@ -659,7 +659,7 @@ public class JarvisToSpfProcessor {
 
 
                         PubSubLog pubSubLog = loggerService.getContext(EVENT_PROCESSED);
-                        Boolean anyErrors = !pubSubLog.getError().isEmpty() ? true : false;
+                        Boolean anyErrors = pubSubLog.getError() != null && !pubSubLog.getError().isEmpty();
                         if (anyErrors) {
                             pubSubLog.setEventType(EVENT_FAILED);
                         }

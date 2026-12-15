@@ -1,0 +1,80 @@
+{
+  "channel": {
+    "anyOf": ["POS"],
+    "noneOf": []
+  },
+  "stores": {
+    "anyOf": ["99"],
+    "noneOf": []
+  },
+  "data": {
+    "id": "promo-oracle-segmento-1001",
+    "tenant": "falabella-co",
+    "code": "888001",
+    "name": "Promo Oracle Segmento Clientes",
+    "description": "Prueba de RUTs inyectados en Oracle",
+    "state": "PUBLISHED",
+    "combinationPromotion": false,
+    "hasCoupons": false,
+    "startDate": "2026-11-30T00:00:00.000Z",
+    "endDate": "2026-12-31T00:00:00.000Z",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-15T00:00:00.000Z",
+    "createdBy": "tester@falabella.com.co",
+    "updatedBy": "tester@falabella.com.co",
+    "stackability": {
+      "bestDiscount": true,
+      "priority": 1.0,
+      "type": "Stackable"
+    },
+    "sellerId": {
+      "key": "sellerId",
+      "operator": "isEqualTo",
+      "value": {
+        "singleValue": "FALABELLA_COLOMBIA"
+      }
+    },
+    "channel": {
+      "key": "channel",
+      "operator": "isEqualTo",
+      "value": {
+        "singleValue": "POS"
+      }
+    },
+    "conditions": {
+      "ruleset": {
+        "operator": "AND",
+        "rules": [
+          {
+            "key": "489b85e3-bd53-54a6-86d3-09a92f18fc2a",
+            "operator": "anyOf",
+            "value": {
+              "singleValue": "lista Oscar"
+            }
+          }
+        ]
+      }
+    },
+    "actions": {
+      "offers": {
+        "operator": "AND",
+        "rules": [
+          {
+            "key": "615c3171-8e83-5699-a99c-ccb35c197570",
+            "operator": "isEqualTo",
+            "value": {
+              "singleValue": "Item discount"
+            }
+          },
+          {
+            "key": "e737e844-4573-5ff1-ab60-952bb1a77d6d",
+            "operator": "isEqualTo",
+            "value": {
+              "singleValue": "20"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,19 +1,108 @@
 # =====================================================================
 # Perfil LOCAL: Conexión a Servicios Simulados en Docker
 # =====================================================================
+CAMPAIGN_NAME: "tope:10803;fape:214;faco:88;facl:1315"
+USER_CODE: "admin"
+ENABLE_SYSTEM_EVENTS: "false"
+ENABLE_DUPLICATES_CHECK: "false"
+PROMOTION_SUBSCRIPTION: "projects/core-commerce-prod/subscriptions/promodef-promotion-pangui-subscription"
+DL_SUBSCRIPTION: "projects/core-commerce-prod/subscriptions/promodef-discount-list-pangui-subscription"
+ENABLE_DASHBOARD: "false"
+DASHBOARD_TOPIC_NAME: "projects/core-commerce-prod/topics/store-promotion-events"
+JARVIS_URL: "http://localhost:8089"
+SKU_MAPPER_URL: "http://localhost:8089/marketplace-jarvis-service/mapping/v1/skus/getSellerSkus?operatorCode={operatorCode}&sellerChannel={sellerChannel}&platformSkuId={platformSkuId}"
+BRAND_MAPPER_URL: "http://localhost:8089/business-mapper/mapping/v1/brands/getSellerBrandId/{platformBrandId}?operatorCode={operatorCode}&sellerChannel={sellerChannel}"
+CUSTOMER_SEGMENT_URL: "http://localhost:8089/v1/segments/{segmentId}/customers?tenant={tenant}&seller={seller}"
+TOPE_SOAP_WS_URL: "http://localhost:8089/GeneraParcialWSImpl"
+GCP_SECRETS_PROJECT: "core-commerce-prod"
+GCP_PROJECT: "core-commerce-prod"
+PROFILE: "local"
+
+# Placeholders de base de datos
+TOPE_DB_SPF_USERNAME: SPF_USER
+TOPE_DB_SPF_PASSWORD: spf_password
+TOPE_DB_SPF_DRIVER: oracle.jdbc.OracleDriver
+TOPE_DB_SPF_URL: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+
+FACO_DB_SPF_USERNAME: SPF_USER
+FACO_DB_SPF_PASSWORD: spf_password
+FACO_DB_SPF_DRIVER: oracle.jdbc.OracleDriver
+FACO_DB_SPF_URL: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+
+FAPE_DB_SPF_USERNAME: SPF_USER
+FAPE_DB_SPF_PASSWORD: spf_password
+FAPE_DB_SPF_DRIVER: oracle.jdbc.OracleDriver
+FAPE_DB_SPF_URL: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+
+FACL_DB_SPF_USERNAME: spf_user
+FACL_DB_SPF_PASSWORD: spf_password
+FACL_DB_SPF_DRIVER: org.postgresql.Driver
+FACL_DB_SPF_URL: jdbc:postgresql://localhost:5435/spf_db
+
+TOCL_DB_SPF_USERNAME: SPF_USER
+TOCL_DB_SPF_PASSWORD: spf_password
+TOCL_DB_SPF_DRIVER: oracle.jdbc.OracleDriver
+TOCL_DB_SPF_URL: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+
+SOPE_DB_SPF_USERNAME: SPF_USER
+SOPE_DB_SPF_PASSWORD: spf_password
+SOPE_DB_SPF_DRIVER: oracle.jdbc.OracleDriver
+SOPE_DB_SPF_URL: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+SOPE_DB_SRX_USERNAME: SPF_USER
+SOPE_DB_SRX_PASSWORD: spf_password
+SOPE_DB_SRX_DRIVER: oracle.jdbc.OracleDriver
+SOPE_DB_SRX_URL: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+
+SOCL_DB_SPF_USERNAME: SPF_USER
+SOCL_DB_SPF_PASSWORD: spf_password
+SOCL_DB_SPF_DRIVER: oracle.jdbc.OracleDriver
+SOCL_DB_SPF_URL: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+SOCL_DB_SRX_USERNAME: SPF_USER
+SOCL_DB_SRX_PASSWORD: spf_password
+SOCL_DB_SRX_DRIVER: oracle.jdbc.OracleDriver
+SOCL_DB_SRX_URL: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+
 spring:
+  autoconfigure:
+    exclude:
+      - com.google.cloud.spring.autoconfigure.storage.GcpStorageAutoConfiguration
   cloud:
     gcp:
       project-id: core-commerce-prod
+      storage:
+        enabled: false
       pubsub:
         emulator-host: localhost:8086
 
 import:
+  campaign:
+    name: "tope:10803;fape:214;faco:88;facl:1315"
+  promotion:
+    type: IMP
+    user-code: admin
+    origin: T
+    status: V
+    enable-system-updated-events: false
+    enable-duplicates-check: false
+  pubsub:
+    promotion-subscription-name: projects/core-commerce-prod/subscriptions/promodef-promotion-pangui-subscription
+    dl-subscription-name: projects/core-commerce-prod/subscriptions/promodef-discount-list-pangui-subscription
+    enable-dashboard: false
+    dashboard-topic-name: projects/core-commerce-prod/topics/store-promotion-events
+  secrets:
+    project-id: core-commerce-prod
   jarvis-url: http://localhost:8089
   get-mapping-seller-skus-url: http://localhost:8089/marketplace-jarvis-service/mapping/v1/skus/getSellerSkus?operatorCode={operatorCode}&sellerChannel={sellerChannel}&platformSkuId={platformSkuId}
   get-mapping-seller-brand-url: http://localhost:8089/business-mapper/mapping/v1/brands/getSellerBrandId/{platformBrandId}?operatorCode={operatorCode}&sellerChannel={sellerChannel}
   customer-segment-url: http://localhost:8089/v1/segments/{segmentId}/customers?tenant={tenant}&seller={seller}
   business-unit-alias-list: tope,facl,faco,fape
+  generation-xml-file-ws-url:
+    fape: http://localhost:8089/GeneraParcialWSImpl
+    tope: http://localhost:8089/GeneraParcialWSImpl
+    sope: http://localhost:8089/GeneraParcialWSImpl
+    socl: http://localhost:8089/GeneraParcialWSImpl
+    facl: http://localhost:8089/GeneraParcialWSImpl
+    tocl: http://localhost:8089/GeneraParcialWSImpl
 
 datasource:
   # Oracle Pangui (Simulado en contenedor reparser-oracle-pangui:1521)
@@ -22,26 +111,26 @@ datasource:
       username: SPF_USER
       password: spf_password
       driver: oracle.jdbc.OracleDriver
-      url: jdbc:oracle:thin:@localhost:1521:FREE
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
     srx:
       username: SPF_USER
       password: spf_password
       driver: oracle.jdbc.OracleDriver
-      url: jdbc:oracle:thin:@localhost:1521:FREE
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
 
   faco:
     spf:
       username: SPF_USER
       password: spf_password
       driver: oracle.jdbc.OracleDriver
-      url: jdbc:oracle:thin:@localhost:1521:FREE
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
 
   fape:
     spf:
       username: SPF_USER
       password: spf_password
       driver: oracle.jdbc.OracleDriver
-      url: jdbc:oracle:thin:@localhost:1521:FREE
+      url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
 
   # PostgreSQL (Simulado en contenedor reparser-postgres-db:5435 para FACL)
   facl:
